@@ -37,8 +37,11 @@ jobs:
       # extensions, so set it across all Android subprojects.
       - name: Set Android compile SDK
         run: |
-          cat >> android/build.gradle.kts <<'EOF'
-          subprojects {
+          python3 - <<'PY'
+          from pathlib import Path
+
+          gradle_file = Path("android/build.gradle.kts")
+          compile_sdk_config = """subprojects {
               afterEvaluate {
                   val androidExtension = extensions.findByName("android") ?: return@afterEvaluate
                   androidExtension.javaClass
@@ -46,7 +49,10 @@ jobs:
                       .invoke(androidExtension, 36)
               }
           }
-          EOF
+
+          """
+          gradle_file.write_text(compile_sdk_config + gradle_file.read_text())
+          PY
           grep -n 'setCompileSdkVersion' android/build.gradle.kts
 
       # Release builds need the INTERNET permission, otherwise the Inter font
