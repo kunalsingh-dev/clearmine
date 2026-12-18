@@ -33,6 +33,22 @@ jobs:
       - name: Create the Android project
         run: flutter create --platforms=android --org com.clearmine --project-name clearmine .
 
+      # Flutter plugins inherit compileSdk from their own Android Gradle
+      # extensions, so set it across all Android subprojects.
+      - name: Set Android compile SDK
+        run: |
+          cat >> android/build.gradle.kts <<'EOF'
+          subprojects {
+              afterEvaluate {
+                  val androidExtension = extensions.findByName("android") ?: return@afterEvaluate
+                  androidExtension.javaClass
+                      .getMethod("setCompileSdkVersion", Integer.TYPE)
+                      .invoke(androidExtension, 36)
+              }
+          }
+          EOF
+          grep -n 'setCompileSdkVersion' android/build.gradle.kts
+
       # Release builds need the INTERNET permission, otherwise the Inter font
       # cannot be downloaded by google_fonts. Also give the app its real name.
       - name: Patch AndroidManifest
