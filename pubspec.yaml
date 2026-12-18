@@ -1,0 +1,35 @@
+name: clearmine
+description: "ClearMine — a modern, cross-platform data mining workbench (Weka, reimagined)."
+publish_to: 'none'
+version: 0.6.0
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+# ClearMine targets Windows/macOS/Linux (.exe style desktop builds), Android (.apk)
+# and iOS — all from this ONE Flutter codebase. See README.md for build commands.
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  file_picker: ^8.0.0      # pick a .csv file on any platform (desktop/mobile)
+  csv: ^6.0.0              # parse the CSV into rows
+  google_fonts: ^6.2.1     # modern typography
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1   # makes the Android app icon from assets/icon.png
+
+flutter:
+  uses-material-design: true
+
+# Generates the Android launcher icon (run: dart run flutter_launcher_icons).
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon.png"
+  adaptive_icon_background: "#050712"
+  adaptive_icon_foreground: "assets/icon_fg.png"
